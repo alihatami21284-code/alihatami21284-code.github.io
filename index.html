@@ -2,13 +2,121 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>سایت من</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کنترل ESP32</title>
     <style>
-        body { font-family: Tahoma; text-align: center; padding: 50px; }
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .status {
+            padding: 15px;
+            text-align: center;
+            background: #27ae60;
+            color: white;
+            font-weight: bold;
+        }
+        .controls {
+            padding: 30px;
+        }
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        button {
+            padding: 15px 25px;
+            margin: 8px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-on { background: #27ae60; color: white; }
+        .btn-off { background: #e74c3c; color: white; }
+        button:hover { transform: translateY(-3px); }
+        
+        .slider-container {
+            margin: 20px 0;
+        }
+        input[type="range"] {
+            width: 100%;
+        }
+        .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
     </style>
 </head>
 <body>
-    <h1>سلام دنیا! 🚀</h1>
-    <p>سایت من با GitHub Pages راه افتاده.</p>
+    <div class="container">
+        <header>
+            <h1>🎛️ کنترل هوشمند ESP32</h1>
+            <p>علی حاتمی - پروژه کنترل سرور</p>
+        </header>
+        
+        <div class="status" id="status">اتصال برقرار ✅</div>
+        
+        <div class="controls">
+            <div class="card">
+                <h2>کنترل رله / LED</h2>
+                <button class="btn-on" onclick="toggleDevice(1)">روشن کردن دستگاه ۱</button>
+                <button class="btn-off" onclick="toggleDevice(0)">خاموش کردن دستگاه ۱</button>
+            </div>
+            
+            <div class="card">
+                <h2>تنظیم شدت (PWM)</h2>
+                <div class="slider-container">
+                    <input type="range" min="0" max="255" value="128" id="pwm" 
+                           oninput="updatePWM(this.value)">
+                    <p>شدت: <span class="value" id="pwmValue">128</span></p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>اطلاعات سنسور</h2>
+                <p>دما: <strong id="temp">-- °C</strong></p>
+                <p>رطوبت: <strong id="humidity">-- %</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDevice(state) {
+            alert(`دستگاه ${state ? 'روشن' : 'خاموش'} شد! (بعداً به ESP32 وصل می‌شود)`);
+            // اینجا بعداً fetch به ESP32 اضافه می‌کنیم
+        }
+        
+        function updatePWM(value) {
+            document.getElementById('pwmValue').textContent = value;
+        }
+        
+        // بعداً سنسورها رو هر چند ثانیه بروزرسانی می‌کنیم
+    </script>
 </body>
 </html>
